@@ -1,0 +1,65 @@
+\documentclass{article}
+\usepackage{graphicx} % Required for inserting images
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{listings} % for code listing
+\usepackage{xcolor} % for coloring code
+\usepackage{fullpage}
+\usepackage{bigints}
+\usepackage{hyperref}
+\usepackage{bm} % For bold symbols in math mode
+\usepackage{tikz}
+%\usepackage{tikz-graph}
+\usetikzlibrary{arrows.meta, automata, positioning, quotes}
+
+\renewcommand{\thesection}{\arabic{section}.}
+\renewcommand{\thesubsection}{(\alph{subsection})}
+\renewcommand{\thesubsubsection}{\arabic{section}.(\alph{subsection}).\roman{subsubsection}}
+
+\usepackage{fancyhdr, lastpage}
+\pagestyle{fancy}
+\fancyfoot[C]{{\thepage} of \pageref{LastPage}}
+
+\title{GroupAssignment3\_Team10}
+\author{1smat Halabi, Anudeep Battu, Lavy Selvaraj}
+\date{\today}
+
+\begin{document}
+	
+	
+\maketitle
+
+
+
+
+\section{}
+
+We are given that \( X = (X_{1}, X_{2}, \ldots, X_{d}) \) and \( Y = (Y_{1}, Y_{2}, \ldots, Y_{d}) \) are two Gaussian random vectors of zero mean and unit variance. They are orthogonal if \( \mathbb{E}(X \cdot Y) = 0 \).
+
+\begin{align*}
+	\mathbb{E}(X \cdot Y) &= \mathbb{E}\left(\sum_{i=1}^{d} X_{i} Y_{i}\right) \\
+	&= \sum_{i=1}^{d} \mathbb{E}(X_{i} Y_{i}) \\
+	&= \sum_{i=1}^{d} \mathbb{E}(X_{i}) \mathbb{E}(Y_{i}) \quad \text{(since \( X_{i} \) and \( Y_{i} \) are independent)} \\
+	&= 0.
+\end{align*}
+
+Thus, \( \mathbb{E}(X \cdot Y) = 0 \). Similarly, the variance of \( X \cdot Y \) is:
+\[
+\text{Var}(X \cdot Y) = d.
+\]
+
+Now, to find an upper bound for \( \mathbb{P}(X \cdot Y \geq \epsilon) \), we proceed as follows:
+\begin{align*}
+	\mathbb{P}(X \cdot Y \geq \epsilon) &= \mathbb{P}(e^{t(X \cdot Y)} \geq e^{t\epsilon}) \quad \text{for some } t > 0 \\
+	&\leq \frac{\mathbb{E}(e^{t(X \cdot Y)})}{e^{t\epsilon}} \quad \text{(Markov's inequality)} \\
+	&= \frac{\mathbb{E}\left(e^{t \sum_{i=1}^{d} X_{i} Y_{i}}\right)}{e^{t\epsilon}}.
+\end{align*}
+
+Using the moment generating function (MGF) of \( X_{i} Y_{i} \), we find:
+\[
+\mathbb{P}(X \cdot Y \geq \epsilon) \leq \inf_{t > 0} \frac{\prod_{i=1}^{d} \mathbb{E}(e^{t X_{i} Y_{i}})}{e^{t\epsilon}},
+\]
+where \( \mathbb{E}(e^{t X_{i} Y_{i}}) = \frac{1}{\sqrt{1 - t^2}} \) for \( |t| < 1 \).
+
+\end{document}	
+	
